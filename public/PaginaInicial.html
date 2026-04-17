@@ -3,21 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesquisa Inteligente</title>
+    <title>Busca de Estoque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/style.css">
-    <script src="/script.js"></script>
-
-
+    <script src="/script.js" defer></script>
 </head>
 <body>
-    <div>
-        <input type="text" id="busca" placeholder="Ex: Fralda G, Dipirona 500, Fio">
-        <button onclick="buscar()"> Buscar</button>
+    <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
 
-            <div class="loading" id="loading" style="display: none;">Buscando...</div>
+    <main class="app-shell">
+        <header class="hero">
+            <p class="eyebrow">Estoque Hospitalar</p>
+            <h1 class="titulo">Busca Inteligente de Itens</h1>
+            <p class="subtitulo">Pesquise por nome, tamanho ou medida e encontre o melhor resultado em segundos.</p>
+        </header>
 
-            <div class="resultado" id="resultado"></div>
-    </div>
+        <section class="search-panel">
+            <form id="form-busca" class="search-form">
+                <label class="sr-only" for="busca">Digite o item para buscar</label>
+                <input type="text" id="busca" placeholder="Ex: Fralda G, Dipirona 500mg, Fio 3-0" autocomplete="off">
+                <div class="search-actions">
+                    <button id="btn-buscar" type="submit">Buscar</button>
+                    <button id="btn-limpar" type="button">Limpar</button>
+                </div>
+            </form>
 
+            <div class="quick-actions">
+                <button type="button" class="chip" data-termo="Dipirona 500mg">Dipirona 500mg</button>
+                <button type="button" class="chip" data-termo="Fralda G">Fralda G</button>
+                <button type="button" class="chip" data-termo="Sonda Foley 14">Sonda Foley 14</button>
+            </div>
+
+            <div class="status-row">
+                <div class="loading" id="loading" aria-live="polite">Buscando resultados...</div>
+                <div class="resumo" id="resumo"></div>
+            </div>
+        </section>
+
+        <section class="resultado" id="resultado" aria-live="polite"></section>
+    </main>
 </body>
 </html>
